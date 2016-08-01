@@ -2,21 +2,39 @@ The configuration is loaded from `/etc/pglistend/config.yml` file which looks li
 
 ```yml
 # postgresql connection
-connection:
-    user: 'YOUR_USERNAME'
-    database: 'DATABASE'
-    password: 'PASSWORD'
-    port: 5432
-    max: 10
+connections:
+    -
+        connection:
+            user: 'YOUR_USERNAME'
+            database: 'DATABASE'
+            password: 'PASSWORD'
+            port: 5432
+            max: 10
 
-# channels to LISTEN to
-channels: [CHANNEL_1, CHANNEL_2]
+        # channels to LISTEN to
+        channels: [CHANNEL_1, CHANNEL_2]
 
-# list of listener scripts (javascript)
-scripts:
-    - /etc/pglistend/listener.js
-#   You can add other scripts
-#    - path/to/another/listener.js
+        # list of listener scripts (javascript)
+        scripts:
+            - /etc/pglistend/listener.js
+            #   You can add other scripts
+            #    - path/to/another/listener.js
+    -
+        connection:
+            user: 'YOUR_USERNAME'
+            database: 'AOTHER_DATABASE'
+            password: 'PASSWORD'
+            port: 5432
+            max: 10
+
+        # channels to LISTEN to
+        channels: [CHANNEL_3, CHANNEL_4]
+
+        # list of listener scripts (javascript)
+        scripts:
+            - /etc/pglistend/db_listener.js
+            #   You can add other scripts
+            #    - path/to/another/db_listener.js
 ```
 
 * **connection** parameters refer to the database connection parameters
@@ -31,13 +49,23 @@ module.exports = {
     // Register a handler function on a channel that should be triggered
     // whenever any notification is received on that channel from 
     // postgres using `NOTIFY`.
+    const {throttle, log, query} = h;
+
     'channel_1': function(payload) {
         // Do something
     },
 
     'channel_2': function(payload) {
         // Do something else
-    }
+    },
+
+    'channel_3': throttle((payload) => {
+        // Do something
+    }, 3000),
+
+    'channel_4': throttle((payload) => {
+        // Do something
+    }, 3000, { 'leading': false, 'trailing': true })
 };
 ```
 Now you need to add this entry in the config yml file under the `scripts` like this: 
