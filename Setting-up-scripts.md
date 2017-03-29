@@ -43,6 +43,10 @@ Options could be
 - `{'leading': false, 'trailing': true}` Specify invoking only on the trailing edge of the timeout.
 - `{'leading': true, 'trailing': true}` Specify invoking on both the leading and trailing edge of the timeout.
 
+Use the following syntax to implement throttle:
+```
+throttle(func, [wait=0], [options={}])
+```
 [Click here](https://lodash.com/docs#throttle) to get more details about the throttle.
 
 The `REFRESH` query is executed in following order.
