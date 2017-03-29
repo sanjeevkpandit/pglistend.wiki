@@ -2,42 +2,49 @@ The configuration is loaded from `/etc/pglistend/config.yml` file which looks li
 
 ```yml
 # postgresql connection
+default:
+    connection:
+        host: localhost
+        user: 'YOUR_USERNAME'
+        database: 'DATABASE'
+        password: 'PASSWORD'
+        port: 5432
+        max: 10,
+        idleTimeoutMillis: 10000
+
 connections:
-    -
-        connection:
-            user: 'YOUR_USERNAME'
-            database: 'DATABASE'
-            password: 'PASSWORD'
-            port: 5432
-            max: 10
-
-        # channels to LISTEN to
-        channels: [CHANNEL_1, CHANNEL_2]
-
-        # list of listener scripts (javascript)
-        scripts:
-            - /etc/pglistend/listener.js
-            #   You can add other scripts
-            #    - path/to/another/listener.js
-    -
-        connection:
-            user: 'YOUR_USERNAME'
-            database: 'AOTHER_DATABASE'
-            password: 'PASSWORD'
-            port: 5432
-            max: 10
-
-        # channels to LISTEN to
-        channels: [CHANNEL_3, CHANNEL_4]
-
-        # list of listener scripts (javascript)
-        scripts:
-            - /etc/pglistend/db_listener.js
-            #   You can add other scripts
-            #    - path/to/another/db_listener.js
+    - /path/to/pglistend-db.yml
+    - /path/to/another/pglistend-db.yml
 ```
 
+* **default** is the default connection.
+* **connections** is the list of configuration files.
 * **connection** parameters refer to the database connection parameters
+
+A sample connection file `pglistend-db.yml`:
+```yml
+# postgresql connection
+connection:
+    user: 'test_project'
+    database: 'test_project'
+    password: 'test'
+    port: 5444
+    max: 10
+
+# channels to LISTEN to
+channels:
+    - update
+    - insert
+    - delete
+    - news_update
+    - foo
+
+# scripts
+scripts:
+    - /path/to/test_project/listener-script.js
+    - /path/to/another/test_project/listener-script.js
+```
+
 * **channels** is a list of postgres channel names to `LISTEN` to
 * **scripts** is a list of listener scripts that registers callbacks/handlers for the channels we're listening to. You can define here what actions are to be carried out when notification is received for any of the channels. 
 
@@ -68,14 +75,8 @@ module.exports = {
     }, 3000, { 'leading': false, 'trailing': true })
 };
 ```
-Now you need to add this entry in the config yml file under the `scripts` like this: 
 
-```yml
-# list of listener scripts (javascript)
-scripts:
-    - /etc/pglistend/listener.js
-    - path/to/new/listener-script.js
-```
+[Click here](https://github.com/sanjeevkpandit/pglistend/wiki/Setting-up-scripts) to know more about setting up scripts.
 
 **NOTE: Every time you alter the configuration you need to reload the daemon using:**
 

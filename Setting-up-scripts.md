@@ -1,4 +1,4 @@
-**Note:** Check the [configuration](https://github.com/kabirbaidhya/pglistend/wiki/Configuration) first if you haven't already.
+**Note:** Check the [configuration](https://github.com/sanjeevkpandit/pglistend/wiki/Configuration) first if you haven't already.
 
 In your listener script (for e.g. `listener.js`):
 
@@ -45,7 +45,7 @@ Options could be
 
 For more details: [](https://lodash.com/docs#throttle)
 
-The REFRESH query is executed in following order.
+The `REFRESH` query is executed in following order.
 * `vw_users_m`: The first request is executed and waits for 3 seconds to execute another request. Any other requests within that 3 seconds will not be executed. After 3 seconds, the next first request will be executed. In this case, `leading = true` and `trailing = false`.
 * `vw_search_m`: It waits for 3 seconds after the first request and the last request within that time interval is executed. In this case, `leading = false` and `trailing = true`.
 * `vw_persons_m`: For every `notify` request, the query is executed. 
