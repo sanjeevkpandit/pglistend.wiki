@@ -76,7 +76,7 @@ module.exports = {
 };
 ```
 
-[Click here](https://github.com/sanjeevkpandit/pglistend/wiki/Setting-up-scripts) to know more about setting up scripts.
+[Click here](https://github.com/sanjeevkpandit/pglistend/wiki/Listener-scripts) to know more about setting up scripts.
 
 **NOTE: Every time you alter the configuration you need to reload the daemon using:**
 
