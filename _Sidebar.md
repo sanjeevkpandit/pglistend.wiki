@@ -1,6 +1,6 @@
 ### Getting Started
 * [Configuration](https://github.com/sanjeevkpandit/pglistend/wiki/Configuration)
-* [Setting up scripts](https://github.com/sanjeevkpandit/pglistend/wiki/Listening-scripts)
+* [Listener scripts](https://github.com/sanjeevkpandit/pglistend/wiki/Listening-scripts)
 
 ### Tutorials
 * [Basic Usage](https://github.com/sanjeevkpandit/pglistend/wiki/Tutorial:-Basics)
