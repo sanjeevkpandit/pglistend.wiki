@@ -18,13 +18,6 @@ module.exports = function(h) {
 };
 ```
 
-Any channel can be defined using following syntax:
-```javascript
-'channel_name': (payload) => {
-    // Do something
-}
-```
-
 To implement throttle, use the following syntax:
 ```javascript
 'channel_name': throttle(function, [wait=0], [options={}])
